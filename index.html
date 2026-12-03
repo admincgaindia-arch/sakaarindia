@@ -137,7 +137,11 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.f
 const f=document.getElementById('cform');
 if(f){f.addEventListener('submit',e=>{e.preventDefault();const v=k=>f.elements[k].value.trim();
 const t=['SAKAAR',v('name'),v('phone'),v('place'),v('topic'),v('msg')].filter(Boolean).join('\n');
-window.location.href='https://wa.me/918510097300?text='+encodeURIComponent(t);});}
+const p={name:v('name'),phone:v('phone'),place:v('place'),topic:v('topic'),msg:v('msg'),website:v('website'),lang:document.documentElement.lang.slice(0,2),page:location.pathname};
+const go=()=>{window.location.href='https://wa.me/918510097300?text='+encodeURIComponent(t);};
+const ok=f.querySelector('.f-ok');if(ok)ok.hidden=false;
+try{fetch('https://cga.app.n8n.cloud/webhook/sakaar-enquiry',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)}).finally(()=>setTimeout(go,600));}catch(_){go();}
+});}
 
 const fd=document.getElementById('fdata');
 if(fd){const D=JSON.parse(fd.textContent),A=document.querySelector('.f-a'),T=document.getElementById('ftpl'),ext=document.documentElement.lang.startsWith('hi')?'आधिकारिक पोर्टल':'Official portal';
