@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"SAKAAR India Development & Empowerment Council","alternateName":"SAKAAR","url":"https://sakaarindia.org","logo":"https://sakaarindia.org/assets/sakaar-emblem.webp","email":"admin.sidec@gmail.com","telephone":"+91 85100 97300","foundingDate":"2026-07-13","address":{"@type":"PostalAddress","streetAddress":"Kh. No. 721, Ground Floor, Gali No. 01, Near Kia Bazar, Burari","addressLocality":"New Delhi","postalCode":"110084","addressRegion":"Delhi","addressCountry":"IN"}}</script>
 </head>
 <body>
@@ -81,7 +81,27 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.f
 const f=document.getElementById('cform');
 if(f){f.addEventListener('submit',e=>{e.preventDefault();const v=k=>f.elements[k].value.trim();
 const t=['SAKAAR',v('name'),v('phone'),v('place'),v('topic'),v('msg')].filter(Boolean).join('\n');
-window.location.href='https://wa.me/918510097300?text='+encodeURIComponent(t);});}}
+window.location.href='https://wa.me/918510097300?text='+encodeURIComponent(t);});}
+
+const fd=document.getElementById('fdata');
+if(fd){const D=JSON.parse(fd.textContent),A=document.querySelector('.f-a'),T=document.getElementById('ftpl'),ext=document.documentElement.lang.startsWith('hi')?'आधिकारिक पोर्टल':'Official portal';
+document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));
+const n=T.content.cloneNode(true),L=n.querySelector('.f-list');
+D.profiles[b.dataset.p].forEach((k,i)=>{const s=D.schemes[k],r=document.createElement('div');r.className='f-item';r.style.animationDelay=(i*90)+'ms';
+const bd=document.createElement('span');bd.className='sb sm';const sp=document.createElement('span');sp.textContent=s.i;bd.appendChild(sp);
+const tx=document.createElement('div');const h=document.createElement('b');h.innerHTML=s.n;const p=document.createElement('p');p.innerHTML=s.d;const a=document.createElement('a');a.className='ext';a.href=s.u;a.target='_blank';a.rel='noopener';a.textContent=ext+': '+s.dom+' ↗';
+tx.append(h,p,a);r.append(bd,tx);L.appendChild(r);});
+A.replaceChildren(n);}));}
+const cs=document.querySelectorAll('[data-count]');
+const fmt=v=>v.toLocaleString('en-IN');
+const run=el=>{const t=+el.dataset.count,s=performance.now(),d=1400;const st=n=>{const p=Math.min((n-s)/d,1),e=1-Math.pow(1-p,3);el.textContent=(el.dataset.pre||'')+fmt(Math.round(t*e));if(p<1)requestAnimationFrame(st);};requestAnimationFrame(st);};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){cs.forEach(e=>e.textContent=(e.dataset.pre||'')+fmt(+e.dataset.count));}
+else if('IntersectionObserver' in window){const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);co.unobserve(e.target);}}),{threshold:.5});cs.forEach(e=>co.observe(e));}
+const sk=document.querySelector('.skyline img');
+if(sk&&!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',()=>{const y=scrollY;if(y<900)sk.style.transform='translateY('+(y*0.12)+'px)';},{passive:true});}
+const live=document.getElementById('live');
+if(live){fetch('/data/impact.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.beneficiaries>0){live.querySelector('[data-k=b]').textContent=fmt(j.beneficiaries);live.querySelector('[data-k=c]').textContent=fmt(j.camps||0);live.hidden=false;}}).catch(()=>{});}
+}
 </script>
 </body>
 </html>
