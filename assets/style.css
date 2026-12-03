@@ -993,3 +993,4 @@ nav.main .sub{list-style:none;display:none}
 html[data-fs="-1"] body{zoom:.92}html[data-fs="1"] body{zoom:1.1}html[data-fs="2"] body{zoom:1.2}
 @media (max-width:640px){.r7-a11y{display:none}}
 .r7-gv{display:inline;font:700 14px var(--sans);color:var(--m2);background:#fbf0d6;padding:1px 6px;border-radius:4px}
+.r7-policy h2{font-family:var(--serif);font-size:24px;color:var(--m2);margin:30px 0 10px}.r7-policy h2:first-child{margin-top:0}.r7-policy p{margin:0 0 12px;line-height:1.75}
