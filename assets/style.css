@@ -475,5 +475,5 @@ body{background:#fbf7ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .brand .name{font-size:32px}
 header.site .wrap{min-height:96px}
 @media (max-width:600px){.brand img{width:58px}.brand .name{font-size:26px}header.site .wrap{min-height:80px}}
-@media (min-width:1000px) and (max-width:1440px){nav.main a{padding:9px 9px;font-size:15px}nav.main a.cta{margin-left:6px;padding:10px 14px}header.site .wrap{gap:14px}}
-@media (min-width:1000px) and (max-width:1440px){nav.main a{padding:9px 9px;font-size:15px}nav.main a.cta{margin-left:6px;padding:10px 14px}header.site .wrap{gap:14px}}
+@media (min-width:1000px){nav.main a{padding:9px 9px;font-size:15px}nav.main a.cta{margin-left:6px;padding:10px 14px}header.site .wrap{gap:14px}}
+@media (min-width:1000px){nav.main a{padding:9px 9px;font-size:15px}nav.main a.cta{margin-left:6px;padding:10px 14px}header.site .wrap{gap:14px}}
