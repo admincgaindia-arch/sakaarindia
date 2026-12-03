@@ -1,0 +1,220 @@
+{
+ "items": [
+  {
+   "en": "Delhi",
+   "hi": "दिल्ली",
+   "status": "active",
+   "note": "HQ"
+  },
+  {
+   "en": "Haryana",
+   "hi": "हरियाणा",
+   "status": "forming",
+   "note": ""
+  },
+  {
+   "en": "Uttar Pradesh",
+   "hi": "उत्तर प्रदेश",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Rajasthan",
+   "hi": "राजस्थान",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Punjab",
+   "hi": "पंजाब",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Uttarakhand",
+   "hi": "उत्तराखंड",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Himachal Pradesh",
+   "hi": "हिमाचल प्रदेश",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Jammu &amp; Kashmir",
+   "hi": "जम्मू एवं कश्मीर",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Ladakh",
+   "hi": "लद्दाख",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Chandigarh",
+   "hi": "चंडीगढ़",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Madhya Pradesh",
+   "hi": "मध्य प्रदेश",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Chhattisgarh",
+   "hi": "छत्तीसगढ़",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Bihar",
+   "hi": "बिहार",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Jharkhand",
+   "hi": "झारखंड",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "West Bengal",
+   "hi": "पश्चिम बंगाल",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Odisha",
+   "hi": "ओडिशा",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Gujarat",
+   "hi": "गुजरात",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Maharashtra",
+   "hi": "महाराष्ट्र",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Goa",
+   "hi": "गोवा",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Karnataka",
+   "hi": "कर्नाटक",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Kerala",
+   "hi": "केरल",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Tamil Nadu",
+   "hi": "तमिलनाडु",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Andhra Pradesh",
+   "hi": "आंध्र प्रदेश",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Telangana",
+   "hi": "तेलंगाना",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Puducherry",
+   "hi": "पुदुचेरी",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Assam",
+   "hi": "असम",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Arunachal Pradesh",
+   "hi": "अरुणाचल प्रदेश",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Nagaland",
+   "hi": "नागालैंड",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Manipur",
+   "hi": "मणिपुर",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Mizoram",
+   "hi": "मिज़ोरम",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Tripura",
+   "hi": "त्रिपुरा",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Meghalaya",
+   "hi": "मेघालय",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Sikkim",
+   "hi": "सिक्किम",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Andaman &amp; Nicobar",
+   "hi": "अंडमान एवं निकोबार",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Lakshadweep",
+   "hi": "लक्षद्वीप",
+   "status": "open",
+   "note": ""
+  },
+  {
+   "en": "Dadra &amp; Nagar Haveli and Daman &amp; Diu",
+   "hi": "दादरा एवं नगर हवेली और दमन एवं दीव",
+   "status": "open",
+   "note": ""
+  }
+ ]
+}
