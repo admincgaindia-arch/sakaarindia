@@ -690,8 +690,9 @@ footer.site a:hover{color:var(--g1)}
 
 
 /* v5.1 fit & alignment */
-.brand .name{font-size:30px}
-.brand .sub{font-size:10px;letter-spacing:1.2px}
+@media (min-width:1000px){.brand .name{font-size:30px}.brand .sub{font-size:10px;letter-spacing:1.2px}}
+@media (max-width:999px){.brand .sub{font-size:8px;letter-spacing:.4px}.brand .name{font-size:24px}}
+@media (max-width:380px){.brand .sub{display:none}}
 header.site .wrap{gap:24px}
 nav.main ul{gap:0}
 @media (min-width:1000px){nav.main a{font-size:15px;padding:8px 10px}nav.main a.cta{padding:10px 16px;margin-left:10px}}
@@ -711,6 +712,31 @@ nav.main ul{gap:0}
   .r5-lead{font-size:15.5px;line-height:1.7}
   .r5-btn{min-height:48px;padding:0 22px;font-size:15px}
 }
+
+
+/* v5.2 exact one-screen hero on desktop */
+@media (min-width:1000px){
+  .r5-hero{height:calc(100vh - 137px);height:calc(100svh - 137px);min-height:540px;max-height:980px;padding:0;display:grid;grid-template-rows:1fr auto;justify-content:stretch}
+  .r5-hgrid{align-self:center;padding-top:1.5vh;padding-bottom:1vh}
+  .r5-hero .r5-eyebrow{font-size:clamp(11px,1.6vh,13.5px)}
+  .r5-title{font-size:clamp(34px,7.4vh,78px);margin:1vh 0 1.2vh}
+  .r5-hero .r5-div{margin-bottom:.6vh}
+  .r5-hero .r5-div svg{width:clamp(130px,20vh,190px);height:auto}
+  .r5-tag{font-size:clamp(17px,2.9vh,26px);margin-bottom:1.2vh}
+  .r5-lead{font-size:clamp(14px,2.15vh,17px);line-height:1.65}
+  .r5-hero .r5-btns{margin-top:clamp(12px,2.6vh,28px);gap:12px}
+  .r5-hero .r5-btn{min-height:clamp(40px,6vh,52px);padding:0 clamp(16px,2vh,26px);font-size:clamp(13.5px,1.9vh,16px)}
+  .r5-seal{max-width:min(400px,50vh)}
+  .r5-sky{height:clamp(110px,24vh,250px);margin-top:0}
+}
+.r5-head{margin-bottom:48px}
+.r5-head h2,.r5-sec h2,.r5-cta h2{font-size:clamp(28px,3vw,44px)}
+.r5-sec{padding:92px 0}
+.phero h1{font-size:clamp(34px,4.2vw,58px)}
+
+
+/* v5.3 skyline: full skyline centred, faint repeat on the sides */
+.r5-sky{width:100%;background:linear-gradient(#c79440,#c79440) left bottom/100% 5% no-repeat,url(monuments-faint.svg) center bottom/auto 100% repeat-x}
 
 /* responsive */
 @media (max-width:999px){
