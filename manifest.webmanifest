@@ -1,0 +1,16 @@
+{
+  "name": "SAKAAR India Development & Empowerment Council",
+  "short_name": "SAKAAR",
+  "description": "Free help with government schemes, Yojana Updates and SAKAAR camps.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#2c0a0f",
+  "theme_color": "#2c0a0f",
+  "lang": "en-IN",
+  "icons": [
+    {"src": "/assets/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
