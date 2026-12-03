@@ -688,6 +688,30 @@ footer.site a:hover{color:var(--g1)}
 .f-cga{border-color:rgba(214,166,78,.3);background:rgba(0,0,0,.15)}
 .f-legal{border-top-color:rgba(214,166,78,.25)}
 
+
+/* v5.1 fit & alignment */
+.brand .name{font-size:30px}
+.brand .sub{font-size:10px;letter-spacing:1.2px}
+header.site .wrap{gap:24px}
+nav.main ul{gap:0}
+@media (min-width:1000px){nav.main a{font-size:15px;padding:8px 10px}nav.main a.cta{padding:10px 16px;margin-left:10px}}
+@media (min-width:1000px) and (max-width:1320px){.brand .sub{display:none}}
+.r5-hero{padding-top:clamp(24px,4vh,56px)}
+.r5-title{font-size:clamp(42px,min(5.4vw,9.5vh),84px);margin:10px 0 12px}
+.r5-hero .r5-div{margin-bottom:10px}
+.r5-hero .r5-div svg{width:180px}
+.r5-tag{font-size:clamp(20px,min(2vw,3.6vh),28px);margin-bottom:12px}
+.r5-lead{font-size:16.5px;line-height:1.75;max-width:560px}
+.r5-hero .r5-btns{margin-top:clamp(18px,3vh,30px)}
+.r5-seal{max-width:min(420px,58vh)}
+.r5-sky{height:clamp(150px,min(18vw,30vh),280px);margin-top:clamp(20px,4vh,48px)}
+.r5-hgrid{gap:56px}
+@media (min-width:1000px) and (max-height:820px){
+  .r5-hero{min-height:0}
+  .r5-lead{font-size:15.5px;line-height:1.7}
+  .r5-btn{min-height:48px;padding:0 22px;font-size:15px}
+}
+
 /* responsive */
 @media (max-width:999px){
   .r5-hgrid{grid-template-columns:1fr;text-align:center;gap:10px}
