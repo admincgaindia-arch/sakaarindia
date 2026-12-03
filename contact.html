@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"SAKAAR India Development & Empowerment Council","alternateName":"SAKAAR","url":"https://sakaarindia.org","logo":"https://sakaarindia.org/assets/sakaar-emblem.webp","email":"admin.sidec@gmail.com","telephone":"+91 85100 97300","foundingDate":"2026-07-13","address":{"@type":"PostalAddress","streetAddress":"Kh. No. 721, Ground Floor, Gali No. 01, Near Kia Bazar, Burari","addressLocality":"New Delhi","postalCode":"110084","addressRegion":"Delhi","addressCountry":"IN"}}</script>
 </head>
 <body>
@@ -28,11 +28,11 @@
 </div></div>
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html" aria-label="SAKAAR home">
-<img src="assets/sakaar-emblem-sm.webp" alt="SAKAAR emblem" width="62" height="68">
+<img src="assets/sakaar-emblem-sm.webp" alt="SAKAAR emblem" width="76" height="83">
 <span><span class="name">SAKAAR</span><span class="sub">India Development &amp; Empowerment Council</span></span>
 </a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="mt">Menu</span></button>
-<nav class="main" id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="mission.html">Mission</a></li><li><a href="camps.html">Camps</a></li><li><a href="csr.html">CSR Partnership</a></li><li><a href="contact.html" aria-current="page">Contact</a></li><li><a class="cta" href="contact.html">Request a Camp</a></li></ul></nav>
+<nav class="main" id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="mission.html">Mission</a></li><li><a href="camps.html">Camps</a></li><li><a href="updates.html">Yojana Updates</a></li><li><a href="csr.html">CSR</a></li><li><a href="contact.html" aria-current="page">Contact</a></li><li><a class="cta" href="contact.html">Request a Camp</a></li></ul></nav>
 </div></header>
 <main id="main">
 
@@ -67,7 +67,7 @@
 <div class="cols">
 <div><div class="f-brand"><img src="assets/sakaar-emblem-sm.webp" alt="" width="58" height="64"><b>SAKAAR</b></div>
 <p>A not-for-profit company licensed under Section 8 of the Companies Act, 2013, working for education, skills, women, farmers and small enterprises.</p><p style="margin-top:12px;color:#d2a24c">Seva &middot; Samarpan &middot; Sashaktikaran</p></div>
-<div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="mission.html">Mission</a></li><li><a href="camps.html">Camps</a></li><li><a href="csr.html">CSR Partnership</a></li><li><a href="contact.html">Contact</a></li><li><a href="legal.html">Registration &amp; Disclosures</a></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="mission.html">Mission</a></li><li><a href="camps.html">Camps</a></li><li><a href="updates.html">Yojana Updates</a></li><li><a href="csr.html">CSR</a></li><li><a href="contact.html">Contact</a></li><li><a href="legal.html">Registration &amp; Disclosures</a></li></ul></div>
 <div><h4>Registration</h4><ul><li>CIN U88900DC2026NPL473044</li><li>Section 8 Licence No. 188233</li><li>PAN ABUCS3399G</li><li>Incorporated 13 July 2026</li></ul></div>
 <div><h4>Contact</h4><ul><li>Kh. No. 721, Ground Floor, Gali No. 01, Near Kia Bazar, Burari, North Delhi &ndash; 110084</li><li><a href="tel:+918510097300">+91 85100 97300</a></li><li><a href="mailto:admin.sidec@gmail.com">admin.sidec@gmail.com</a></li></ul></div>
 </div>
@@ -108,6 +108,21 @@ const sk=document.querySelector('.skyline img');
 if(sk&&!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',()=>{const y=scrollY;if(y<900)sk.style.transform='translateY('+(y*0.12)+'px)';},{passive:true});}
 const live=document.getElementById('live');
 if(live){fetch('/data/impact.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.beneficiaries>0){live.querySelector('[data-k=b]').textContent=fmt(j.beneficiaries);live.querySelector('[data-k=c]').textContent=fmt(j.camps||0);live.hidden=false;}}).catch(()=>{});}
+
+const ul=document.getElementById('ulist');
+if(ul){const Lb=JSON.parse(document.getElementById('ulabels').textContent);let data=[],flt='all';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const fd=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString(Lb.lang==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'});}catch(_){return d;}};
+const render=()=>{const rows=data.filter(i=>flt==='all'||i.level===flt);ul.replaceChildren();
+if(!rows.length){ul.appendChild(el('div','f-empty',Lb.none));return;}
+rows.forEach(i=>{const t=i[Lb.lang]||i.en;const a=el('article','upd reveal in');const m=el('div','u-tags');
+m.append(el('span','u-date',fd(i.date)),el('span','u-lv',(Lb.lv[i.level]||i.level)),el('span','u-cat',i.cat));
+a.append(m,el('h3',null,t.t));if(t.w)a.appendChild(el('p',null,t.w));
+const dl=el('dl');[[Lb.who,t.who],[Lb.b,t.b],[Lb.a,t.a]].forEach(([k,v])=>{if(v){dl.append(el('dt',null,k),el('dd',null,v));}});if(dl.children.length)a.appendChild(dl);
+if(/^https?:\/\//.test(i.url)){const s=el('a','ext',Lb.src+': '+(i.src||'link')+' ↗');s.href=i.url;s.target='_blank';s.rel='noopener nofollow';a.appendChild(s);}
+ul.appendChild(a);});};
+document.querySelectorAll('.uf .opt').forEach(b=>b.addEventListener('click',()=>{flt=b.dataset.f;document.querySelectorAll('.uf .opt').forEach(x=>x.classList.toggle('on',x===b));render();}));
+fetch('/data/yojana-updates.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{data=(j.items||[]);if(j.updated){document.getElementById('umeta').textContent=Lb.upd+': '+new Date(j.updated).toLocaleString(Lb.lang==='hi'?'hi-IN':'en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'});}render();}).catch(()=>{data=[];render();});}
 }
 </script>
 </body>
