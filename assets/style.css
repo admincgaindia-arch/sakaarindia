@@ -1022,6 +1022,7 @@ footer.f2 .r7-news{margin:0;padding:20px 24px}
 .f2-contact li{display:flex;gap:10px;align-items:flex-start;color:#ecdcbb;font-size:14.5px;line-height:1.6}
 .f2-contact svg{width:18px;height:18px;flex:none;margin-top:3px;fill:none;stroke:var(--g2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .f2-wa{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:4px;background:var(--btngrad);color:var(--m1)!important;font-weight:700;font-size:14.5px;text-decoration:none}
+.f2-fb{display:inline-flex;align-items:center;gap:6px;margin:18px 0 0 10px;padding:9px 14px;border-radius:4px;border:1px solid rgba(214,166,78,.55);color:#f1e2c2!important;font-weight:600;font-size:14px;text-decoration:none}.f2-fb:hover{border-color:#f3d48a;color:#f3d48a!important}
 .f2-wa:hover{filter:brightness(1.06);padding-left:18px!important}
 .f2-reg{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:46px 0 26px;border:1px solid rgba(214,166,78,.3);background:rgba(0,0,0,.18)}
 .f2-reg span{flex:1 1 auto;text-align:center;padding:14px 18px;color:#fbf0d6;font-size:14px;font-weight:600;border-right:1px solid rgba(214,166,78,.2)}
