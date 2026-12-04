@@ -1,0 +1,4 @@
+{
+ "_note": "Issued certificates. Fields: id, type (volunteer|participation|appreciation), name, name_hi, text_en, text_hi, date, revoked",
+ "items": []
+}
