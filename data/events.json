@@ -2,16 +2,17 @@
  "items": [
   {
    "date": "2027-01-02",
-   "time": "10:00 AM – 4:00 PM",
-   "type_en": "State-level Samman Samaroh · Free entry",
-   "type_hi": "राज्य-स्तरीय सम्मान समारोह · प्रवेश निःशुल्क",
-   "title_en": "SAKAAR Samman Samaroh 2027 — honouring Haryana's achievers, with a free MSME & self-employment scheme mega camp",
-   "title_hi": "SAKAAR सम्मान समारोह 2027 — हरियाणा की विभूतियों का अभिनंदन एवं एमएसएमई-स्वरोज़गार योजना महाशिविर",
-   "place_en": "Safidon, District Jind (Haryana) — venue to be announced",
-   "place_hi": "सफीदों, ज़िला जींद (हरियाणा) — स्थल शीघ्र घोषित",
+   "time": "10:00 AM – 9:00 PM (Kala Sandhya from 4:30 PM)",
+   "type_en": "State-level awards · Day to night · Free entry",
+   "type_hi": "राज्य-स्तरीय सम्मान · दिन से रात तक · प्रवेश निःशुल्क",
+   "title_en": "SAKAAR Awards 2027 — Haryana Art, Music, Cinema & Seva Honours, with a free MSME & self-employment scheme mega camp",
+   "title_hi": "SAKAAR सम्मान 2027 — हरियाणा कला, संगीत, सिनेमा एवं सेवा सम्मान, साथ में निःशुल्क योजना महाशिविर",
+   "place_en": "Maharaja Janmejay Stadium, Safidon, District Jind (Haryana)",
+   "place_hi": "महाराजा जनमेजय स्टेडियम, सफीदों, ज़िला जींद (हरियाणा)",
    "start": "10:00",
    "register": true,
-   "time_hi": "प्रातः 10:00 से सायं 4:00 बजे तक"
+   "time_hi": "प्रातः 10:00 से रात्रि 9:00 बजे तक (कला संध्या सायं 4:30 से)",
+   "poster": "assets/events/2027-01-02-sakaar-awards.jpg"
   }
  ]
 }
