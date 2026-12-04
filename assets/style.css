@@ -1039,3 +1039,22 @@ footer.f2 .r7-news{margin:0;padding:20px 24px}
 .f2-notgov{color:#8f7d63;font-size:12.5px;padding-bottom:110px}
 @media (max-width:1100px){.f2-grid{grid-template-columns:1fr 1fr 1fr}.f2-about,.f2-contact{grid-column:span 3}.f2-top{grid-template-columns:1fr}}
 @media (max-width:640px){.f2-grid{grid-template-columns:1fr 1fr;gap:30px 20px}.f2-about,.f2-contact{grid-column:span 2}.f2-brand{gap:14px}.f2-seal{width:76px;height:76px}.f2-seal img{width:62px}.f2-name{font-size:28px;letter-spacing:4px}.f2-reg span{flex:1 1 45%;border-right:0;border-bottom:1px solid rgba(214,166,78,.15)}.f2-sky{height:80px;margin-bottom:34px}.f2-bottom{flex-direction:column;align-items:flex-start}}
+
+.r7-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.r7-stat{text-align:center;background:#fffcf6;border:1px solid var(--line);border-top:3px solid var(--g2);padding:28px 16px;box-shadow:0 14px 30px rgba(70,18,26,.07)}
+.r7-stat b{display:block;font-family:var(--serif);font-size:46px;line-height:1;background:var(--goldgrad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.r7-stat span{display:block;margin-top:10px;color:var(--muted);font-size:14.5px}
+.r7-upd{text-align:center;color:var(--muted);font-size:13.5px;margin:16px 0 26px}
+.r7-breaks[hidden],.r6-empty[hidden]{display:none!important}
+.r7-breaks{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.r7-break{background:#fffcf6;border:1px solid var(--line);padding:26px}
+.r7-break h3{font-family:var(--serif);font-size:21px;color:var(--m2);margin-bottom:16px}
+.r7-bar{display:grid;grid-template-columns:150px 1fr 60px;gap:12px;align-items:center;margin:9px 0;font-size:14.5px}
+.r7-bar i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#b8862f,#f3d48a)}
+.r7-bar b{text-align:right;color:var(--m2)}
+.r7-method{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.r7-method div{background:#fffcf6;border:1px solid var(--line);padding:24px}
+.r7-method b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--btngrad);color:var(--m1);font:700 18px var(--serif);margin-bottom:12px}
+.r7-method p{color:var(--muted);font-size:15px}
+@media (max-width:999px){.r7-stats{grid-template-columns:repeat(3,1fr)}.r7-method{grid-template-columns:1fr 1fr}.r7-breaks{grid-template-columns:1fr}}
+@media (max-width:640px){.r7-stats{grid-template-columns:1fr 1fr}.r7-method{grid-template-columns:1fr}.r7-bar{grid-template-columns:110px 1fr 44px}}
