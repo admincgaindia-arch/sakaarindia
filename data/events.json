@@ -1,7 +1,7 @@
 {
  "items": [
   {
-   "date": "2027-01-02",
+   "date": "2027-01-09",
    "time": "10:00 AM – 9:00 PM (Kala Sandhya from 4:30 PM)",
    "type_en": "State-level awards · Day to night · Free entry",
    "type_hi": "राज्य-स्तरीय सम्मान · दिन से रात तक · प्रवेश निःशुल्क",
@@ -12,7 +12,7 @@
    "start": "10:00",
    "register": true,
    "time_hi": "प्रातः 10:00 से रात्रि 9:00 बजे तक (कला संध्या सायं 4:30 से)",
-   "poster": "assets/events/2027-01-02-sakaar-awards.jpg"
+   "poster": "assets/events/2027-01-09-sakaar-awards.jpg"
   }
  ]
 }
