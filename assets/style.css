@@ -1155,6 +1155,10 @@ html,body{height:210mm!important;min-height:0!important;overflow:hidden!importan
 .r9-faq p{margin:0 0 16px;color:var(--ink);line-height:1.7}
 .r9-faq[open]{border-left:4px solid var(--g2)}
 @media (max-width:640px){.r9-docs li{grid-template-columns:1fr}.r9-docs a{grid-row:auto;grid-column:1;justify-self:start;margin-top:6px}}
+.r10-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--muted)}
+.r10-share a,.r10-share button{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:#fffcf6;color:var(--m2);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
+.r10-share a.shwa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.r10-share a:hover,.r10-share button:hover{border-color:var(--g2)}
 /* ===== v10 awards page ===== */
 .r10-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
 .r10-top figure img{width:100%;height:auto;display:block;border:1px solid var(--line);box-shadow:0 0 0 6px #fffcf6,0 0 0 7px rgba(184,134,47,.45),0 24px 50px rgba(70,18,26,.18)}
