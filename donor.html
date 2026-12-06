@@ -66,7 +66,7 @@
 
 <h3>Donations and receipts</h3>
 <div class="r11-tbl"><table><thead><tr><th>Receipt No.</th><th>Date</th><th>Amount</th><th>Mode</th><th>PAN</th><th></th></tr></thead><tbody id="dp-don"></tbody></table></div>
-<p class="r11-note">The 80G certificate (Form 10BE) is issued after SAKAAR files Form 10BD with the Income-tax Department after the year ends. If PAN is missing against a donation, write to admin.sidec@gmail.com with your PAN and receipt number.</p>
+<p class="r11-note">The 80G certificate (Form No. 114, earlier Form 10BE) is issued after SAKAAR files the statement in Form No. 113 (earlier Form 10BD) with the Income-tax Department after the year ends. If PAN is missing against a donation, write to admin.sidec@gmail.com with your PAN and receipt number.</p>
 
 <h3>Your enquiries</h3><ul class="r11-list" id="dp-enq"></ul>
 <h3>Event registrations</h3><ul class="r11-list" id="dp-reg"></ul>
@@ -412,7 +412,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function inr(n){n=Math.round(Number(n)||0);var s=String(n);if(s.length>3){s=s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+s.slice(-3);}return '₹'+s;}
 function dt(v){if(!v)return '';if(/^\d{2}\.\d{2}\.\d{4}$/.test(v))return v;var d=new Date(v);return isNaN(d)?esc(v):d.toLocaleDateString(hi?'hi-IN':'en-IN',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});}
 function list(id,a,fn){var u=$(id);u.innerHTML='';if(!a||!a.length){u.innerHTML='<li class="none">'+T.none+'</li>';return;}a.forEach(function(x){var li=document.createElement('li');li.innerHTML=fn(x);u.appendChild(li);});}
-function show(d){$('dp-login').hidden=true;$('dp-dash').hidden=false;$('dp-name').textContent=d.donor.name||'';$('dp-who').textContent=[d.donor.email,d.donor.phone].filter(Boolean).join(' · ');
+function show(d){$('dp-login').hidden=true;$('dp-dash').hidden=false;w.classList.add('in');$('dp-name').textContent=d.donor.name||'';$('dp-who').textContent=[d.donor.email,d.donor.phone].filter(Boolean).join(' · ');
 $('dp-count').textContent=d.totals.count;$('dp-total').textContent=inr(d.totals.amount);var tb=$('dp-don');tb.innerHTML='';
 (d.donations||[]).forEach(function(x){var tr=document.createElement('tr');tr.innerHTML='<td><b>'+esc(x.receipt_no)+'</b></td><td>'+esc(x.date)+'</td><td>'+inr(x.amount)+'</td><td>'+esc(x.mode)+'</td><td>'+(esc(x.pan)||'—')+'</td><td><button type="button" class="r11-dl" data-r="'+esc(x.receipt_no)+'">'+T.dl+'</button></td>';tb.appendChild(tr);});
 list('dp-enq',d.enquiries,function(x){return '<b>'+esc(x.topic||'')+'</b> <span>'+dt(x.date)+'</span><p>'+esc(x.message)+'</p><em>'+esc(x.status==='new'?T.new:x.status)+'</em>';});

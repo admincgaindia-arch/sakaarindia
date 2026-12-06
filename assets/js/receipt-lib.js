@@ -73,7 +73,7 @@ function buildReceiptPdf(d) {
   text('TAX BENEFIT UNDER 80G', L, y, 'Times-Bold', 10.5, MAROON, 'l', 0.8); y -= 14;
   const notes = [
     'SAKAAR holds provisional approval under Section 354(4) of the Income-tax Act, 2025 (corresponding to former Section 80G), URN ABUCS3399GF20261 dated 10.08.2026, valid for tax years 2026-27 to 2028-29. 12A URN ABUCS3399GE20261.',
-    'The certificate of donation in Form 10BE will be issued after Form 10BD is filed with the Income-tax Department. PAN is necessary for the donation to be reported. Cash donations above Rs. 2,000 are not eligible for deduction.',
+    'The certificate of donation in Form No. 114 (earlier Form 10BE) will be issued after SAKAAR files the statement in Form No. 113 (earlier Form 10BD) with the Income-tax Department. PAN is necessary for the donation to be reported. Cash donations above Rs. 2,000 are not eligible for deduction.',
     'No goods or services have been provided to the donor in return for this donation. Foreign contributions are not accepted.' + (d.source === 'online' ? ' Received online through Razorpay, Payment ID ' + clean(d.ref) + '.' : ' Subject to realisation of cheque / DD.')
   ];
   for (const n of notes) { for (const l of wrap(n, 'Times-Roman', 9.5, R - L)) { text(l, L, y, 'Times-Roman', 9.5, GREY); y -= 12; } y -= 4; }

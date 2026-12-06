@@ -1204,7 +1204,10 @@ html,body{height:210mm!important;min-height:0!important;overflow:hidden!importan
 .r11-tiles span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 #dp-dash h3{font-size:18px;margin:26px 0 10px;color:var(--m2)}
 .r11-tbl{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
-.r11-tbl table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px}
+.r11-tbl table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+.r11.in{grid-template-columns:1fr}
+.r11.in .r11-side{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.r11.in .r11-side p{margin:0}
 .r11-tbl th{background:#6e101a;color:#f7e6c4;text-align:left;padding:10px 12px;font-weight:600}
 .r11-tbl td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}
 .r11-tbl tr:nth-child(even) td{background:#fbf6ec}
