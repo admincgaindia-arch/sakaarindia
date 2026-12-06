@@ -2,7 +2,7 @@
  "items": [
   {
    "date": "2027-01-09",
-   "time": "10:00 AM – 9:00 PM (Kala Sandhya from 4:30 PM)",
+   "time": "10:00 AM – 9:00 PM (Samman Samaroh & Kala Sandhya 5–9 PM)",
    "type_en": "State-level awards · Day to night · Free entry",
    "type_hi": "राज्य-स्तरीय सम्मान · दिन से रात तक · प्रवेश निःशुल्क",
    "title_en": "SAKAAR Awards 2027 — Haryana Art, Music, Cinema & Seva Honours, with a free MSME & self-employment scheme mega camp",
@@ -11,8 +11,9 @@
    "place_hi": "महाराजा जनमेजय स्टेडियम, सफीदों, ज़िला जींद (हरियाणा)",
    "start": "10:00",
    "register": true,
-   "time_hi": "प्रातः 10:00 से रात्रि 9:00 बजे तक (कला संध्या सायं 4:30 से)",
-   "poster": "assets/events/2027-01-09-sakaar-awards.jpg"
+   "time_hi": "प्रातः 10:00 से रात्रि 9:00 बजे तक (सम्मान समारोह व कला संध्या सायं 5 से 9 बजे)",
+   "poster": "assets/events/2027-01-09-sakaar-awards.jpg",
+   "poster_hi": "assets/events/2027-01-09-sakaar-awards-hi.jpg"
   }
  ]
 }

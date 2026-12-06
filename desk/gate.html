@@ -1,0 +1,47 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAKAAR Gate Check-in</title><meta name="robots" content="noindex,nofollow">
+<style>
+body{margin:0;background:#1d1013;color:#fff;font-family:Arial,"Noto Sans Devanagari",sans-serif}
+.w{max-width:520px;margin:0 auto;padding:14px}h1{font:bold 22px Georgia,serif;color:#f3d9a4;margin:6px 0 12px;text-align:center}
+input,button{font-size:17px;padding:11px;border:0;border-radius:4px}input{width:100%;box-sizing:border-box;margin:6px 0;background:#fff;color:#000}
+button{background:#b8862f;color:#1d1013;font-weight:700;cursor:pointer;width:100%;margin-top:6px}button.s{background:#444;color:#fff}
+#v{width:100%;background:#000;border:2px solid #b8862f;margin-top:10px;display:none}
+#res{margin-top:12px;padding:16px;border-radius:6px;text-align:center;font-size:18px;display:none}
+#res b{display:block;font-size:26px;margin-bottom:4px}.ok{background:#1f7a3a}.al{background:#b26b00}.bad{background:#9b1c1c}
+.row{display:flex;gap:8px}.row>*{flex:1}.c{font-size:13px;color:#bbb;text-align:center;margin-top:14px}#cnt{color:#f3d9a4}
+</style></head><body><div class="w"><h1>SAKAAR · Gate Check-in</h1>
+<div id="lg"><input id="pin" type="password" inputmode="numeric" placeholder="Gate PIN" autocomplete="off"><button id="go">Start / शुरू करें</button></div>
+<div id="app" hidden>
+<div class="row"><button id="cam">📷 Scan QR</button><button class="s" id="stop">Stop</button></div>
+<video id="v" playsinline muted></video><canvas id="cv" hidden></canvas>
+<div id="res"></div>
+<p class="c">या हाथ से डालें · or enter manually</p>
+<input id="rn" placeholder="SAK/270109/0001" autocapitalize="characters"><input id="cd" placeholder="Pass code (6 letters)" autocapitalize="characters">
+<button class="s" id="man">Check in</button>
+<p class="c">इस डिवाइस से प्रवेश: <span id="cnt">0</span> पास · <a href="#" id="out" style="color:#bbb">Logout</a></p>
+</div></div>
+<script src="../assets/js/jsqr.js?v=1"></script>
+<script>
+(function(){var API='https://cga.app.n8n.cloud/webhook/sakaar-gate',pin=sessionStorage.getItem('sgpin')||'',busy=false,last='',lastT=0,stream=null,n=+(sessionStorage.getItem('sgcnt')||0);
+var $=function(i){return document.getElementById(i);},res=$('res');$('cnt').textContent=n;
+function enter(){ $('lg').hidden=true;$('app').hidden=false;}
+if(pin)enter();
+$('go').onclick=function(){pin=$('pin').value.trim();if(pin.length<4)return;sessionStorage.setItem('sgpin',pin);enter();};
+$('out').onclick=function(ev){ev.preventDefault();sessionStorage.removeItem('sgpin');location.reload();};
+function show(cls,big,small){res.className=cls;res.style.display='block';res.textContent='';var b=document.createElement('b');b.textContent=big;res.appendChild(b);res.appendChild(document.createTextNode(small||''));
+ if(navigator.vibrate)navigator.vibrate(cls==='ok'?120:[80,60,80]);}
+function check(body){if(busy)return;busy=true;show('s','…','');body.action='check';body.pin=pin;
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(d){
+  if(!d.ok){if(/PIN/i.test(d.msg||'')){sessionStorage.removeItem('sgpin');show('bad','गलत PIN','Wrong gate PIN — reload and enter again');}else show('bad','✗ अमान्य पास',' Invalid pass / not found');return;}
+  var who=d.name+' · '+d.regno+' · व्यक्ति/Persons: '+d.persons+(d.village?' · '+d.village:'');
+  if(d.already){var t=new Date(d.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});show('al','⚠ पहले ही प्रवेश हो चुका ('+t+')',who);}
+  else{n++;sessionStorage.setItem('sgcnt',n);$('cnt').textContent=n;show('ok','✓ प्रवेश दें · ADMIT '+d.persons,who);}
+ }).catch(function(){show('bad','नेटवर्क त्रुटि','Network error — try again');}).then(function(){busy=false;});}
+$('man').onclick=function(){check({r:$('rn').value.trim().toUpperCase(),c:$('cd').value.trim().toUpperCase()});};
+function tick(){if(!stream)return;var v=$('v'),cv=$('cv');if(v.readyState===v.HAVE_ENOUGH_DATA){cv.width=v.videoWidth;cv.height=v.videoHeight;var c=cv.getContext('2d');c.drawImage(v,0,0);
+ var img=c.getImageData(0,0,cv.width,cv.height),q=jsQR(img.data,img.width,img.height,{inversionAttempts:'dontInvert'});
+ if(q&&q.data&&q.data.indexOf('SAKAARPASS|')===0&&!(q.data===last&&Date.now()-lastT<6000)){last=q.data;lastT=Date.now();check({qr:q.data});}}
+ requestAnimationFrame(tick);}
+$('cam').onclick=function(){if(stream)return;navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){stream=s;var v=$('v');v.srcObject=s;v.style.display='block';v.play();requestAnimationFrame(tick);}).catch(function(){show('bad','कैमरा नहीं खुला','Camera permission needed — or use manual entry');});};
+$('stop').onclick=function(){if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}$('v').style.display='none';};
+})();
+</script></body></html>

@@ -1,0 +1,39 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAKAAR e-Pass · ई-पास</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="assets/sakaar-emblem.webp">
+<style>
+body{margin:0;background:#f5efe4;font-family:"Noto Sans Devanagari",Arial,sans-serif;color:#2a1a12}
+.w{max-width:460px;margin:0 auto;padding:22px 14px 40px}
+.top{background:#6b1424;color:#f3d9a4;text-align:center;padding:18px 10px}
+.top b{display:block;font:bold 34px Georgia,serif;letter-spacing:2px}.top span{color:#fff;font-size:13px}
+.card{background:#fffcf6;border:1px solid #d9c49a;box-shadow:0 0 0 5px #fffcf6,0 0 0 6px rgba(184,134,47,.5);padding:24px 18px;text-align:center;margin-top:18px}
+.k{color:#1f7a3a;font-weight:700;letter-spacing:1px;margin:0}
+.nm{font-size:22px;font-weight:700;margin:10px 0 4px}.no{font:bold 26px Georgia,serif;color:#6b1424;margin:6px 0}
+canvas{width:240px;height:240px;background:#fff;padding:8px;border:1px solid #ddd;image-rendering:pixelated}
+.m{color:#555;font-size:15px;margin:6px 0}.st{display:inline-block;margin-top:8px;padding:6px 12px;font-size:14px;font-weight:700}
+.ok{background:#e4f3e8;color:#1f7a3a}.used{background:#fbf1dc;color:#8a5a00}.bad{background:#fbe4e4;color:#9b1c1c}
+button{margin-top:16px;background:#6b1424;color:#fff;border:0;padding:12px 20px;font-size:16px;cursor:pointer}
+.f{font-size:12px;color:#777;margin-top:18px;line-height:1.5}a{color:#6b1424}
+</style></head><body><div class="top"><b>SAKAAR</b><span>India Development &amp; Empowerment Council</span></div>
+<div class="w"><div class="card" id="c"><p class="m" id="msg">पास लोड हो रहा है… · Loading pass…</p></div>
+<p class="f">प्रवेश निःशुल्क है। यह पास केवल उतने व्यक्तियों के लिए मान्य है जितने इस पर लिखे हैं। SAKAAR एक निजी लाभ-निरपेक्ष (धारा 8) कंपनी है, कोई सरकारी संस्था नहीं।<br>Free entry. Valid only for the persons shown. SAKAAR is a private not-for-profit (Section 8) company, not a government body. · <a href="index.html">sakaarindia.org</a> · <a href="https://wa.me/918510097300">+91 85100 97300</a></p></div>
+<script src="assets/js/qrgen.js?v=1"></script>
+<script>
+(function(){var q=new URLSearchParams(location.search),r=(q.get('r')||'').toUpperCase().slice(0,30),cd=(q.get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10),C=document.getElementById('c');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;C.appendChild(e);return e;}
+function fail(t){C.textContent='';el('p','st bad',t);}
+function draw(cv,txt,px){var qq=qrcode(0,'M');qq.addData(txt);qq.make();var n=qq.getModuleCount(),c=cv.getContext('2d'),m=Math.floor(px/(n+8)),o=Math.floor((px-m*n)/2);c.fillStyle='#fff';c.fillRect(0,0,px,px);c.fillStyle='#000';for(var i=0;i<n;i++)for(var k=0;k<n;k++)if(qq.isDark(i,k))c.fillRect(o+k*m,o+i*m,m,m);}
+if(!/^SAK\/\d{6}\/\d{4,}$/.test(r)||cd.length<4){fail('पास लिंक अधूरा है। · This pass link is incomplete.');return;}
+Promise.all([fetch('https://cga.app.n8n.cloud/webhook/sakaar-gate',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'pass',r:r,c:cd})}).then(function(x){return x.json();}),
+ fetch('data/events.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.json();}).catch(function(){return {items:[]};})]).then(function(a){var d=a[0];
+ if(!d||!d.ok){fail('यह पास हमारे रिकॉर्ड में नहीं मिला। · This pass was not found.');return;}
+ var e=(a[1].items||[]).filter(function(x){return x.date===d.event;})[0]||{};C.textContent='';
+ el('p','k','प्रवेश ई-पास · ENTRY E-PASS');el('p','nm',d.name);var cv=el('canvas');cv.width=240;cv.height=240;draw(cv,'SAKAARPASS|'+r+'|'+cd,240);
+ el('p','no',r);el('p','m','पास कोड / Pass code: '+cd+'  ·  व्यक्ति / Persons: '+(d.persons||1));
+ var dt=d.event?new Date(d.event+'T00:00:00').toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+ el('p','m',[e.title_hi,dt,e.time_hi].filter(Boolean).join(' · '));el('p','m',e.place_hi||e.place_en||'');
+ el('span','st '+(d.checked?'used':'ok'),d.checked?'इस पास से प्रवेश हो चुका है · Already used for entry':'मान्य पास · Valid pass');
+ var b=el('button',null,'पास इमेज डाउनलोड करें · Download');b.onclick=function(){var W=720,H=1000,x=document.createElement('canvas');x.width=W;x.height=H;var c=x.getContext('2d');c.fillStyle='#fffcf6';c.fillRect(0,0,W,H);c.fillStyle='#6b1424';c.fillRect(0,0,W,130);c.textAlign='center';c.fillStyle='#f3d9a4';c.font='bold 54px Georgia,serif';c.fillText('SAKAAR',W/2,80);c.fillStyle='#fff';c.font='20px Georgia,serif';c.fillText('India Development & Empowerment Council',W/2,114);
+  c.fillStyle='#1f7a3a';c.font='bold 26px Arial';c.fillText('ENTRY E-PASS',W/2,180);c.fillStyle='#2a1a12';c.font='bold 34px Arial';c.fillText(d.name,W/2,230);var qc=document.createElement('canvas');qc.width=420;qc.height=420;draw(qc,'SAKAARPASS|'+r+'|'+cd,420);c.drawImage(qc,150,260);
+  c.fillStyle='#6b1424';c.font='bold 38px Georgia,serif';c.fillText(r,W/2,730);c.fillStyle='#2a1a12';c.font='26px Arial';c.fillText('Pass code: '+cd+'   ·   Persons: '+(d.persons||1),W/2,780);c.fillStyle='#555';c.font='22px Arial';c.fillText((e.place_en||'').slice(0,60),W/2,830);c.fillText(d.event||'',W/2,866);c.fillStyle='#777';c.font='18px Arial';c.fillText('Free entry · Show this QR at the gate · sakaarindia.org',W/2,950);
+  var l=document.createElement('a');l.download='SAKAAR-e-pass-'+r.replace(/\//g,'-')+'.png';l.href=x.toDataURL('image/png');document.body.appendChild(l);l.click();l.remove();};
+}).catch(function(){fail('सर्वर से संपर्क नहीं हुआ, दोबारा कोशिश करें। · Could not reach the server.');});})();
+</script></body></html>

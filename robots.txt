@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /desk/
+Disallow: /pass.html
 Sitemap: https://sakaarindia.org/sitemap.xml
