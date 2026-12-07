@@ -12,8 +12,8 @@
    "start": "10:00",
    "register": true,
    "time_hi": "प्रातः 10:00 से रात्रि 9:00 बजे तक (सम्मान समारोह व कला संध्या सायं 5 से 9 बजे)",
-   "poster": "assets/events/2027-01-09-sakaar-awards.jpg",
-   "poster_hi": "assets/events/2027-01-09-sakaar-awards-hi.jpg"
+   "poster": "assets/events/2027-01-09-sakaar-awards.jpg?v=3",
+   "poster_hi": "assets/events/2027-01-09-sakaar-awards-hi.jpg?v=3"
   }
  ]
 }
