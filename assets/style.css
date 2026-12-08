@@ -1369,16 +1369,25 @@ footer.site h4{font-size:18px;letter-spacing:1.6px}
 :lang(hi) .r12-tx .kick{letter-spacing:0;font-size:15px}
 @media (max-width:760px){.r12-tw{grid-template-columns:1fr;gap:28px}.r12-tfig{max-width:300px;margin:0 auto}}
 
-/* Sahyogi (supporting organisations) */
-.sk-sup{text-align:center}
+/* Sahyogi (supporting organisations) — animated logo wall */
+.sk-sup{text-align:center;overflow:hidden}
 .sk-sup h2{margin:.2em 0 .4em}
-.sk-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:1160px;margin:26px auto 14px}
-.sk-logos>.sk-logo{flex:0 0 170px}
-.sk-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid rgba(122,30,30,.16);border-radius:8px;padding:18px 14px;min-height:150px;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s}
-.sk-logo:hover{box-shadow:0 6px 18px rgba(0,0,0,.08);transform:translateY(-2px)}
-.sk-logo img{max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
-.sk-logo .sk-word{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.06em;font-size:1.15rem;color:#1d2a5b;line-height:1.2}
-.sk-logo .sk-word small{display:block;font-size:.66rem;letter-spacing:.22em;font-weight:400;color:#6b5b4b;margin-top:4px}
-.sk-logo span.n{font-size:.78rem;color:#6b5b4b}
+.sk-logos{max-width:1240px;margin:30px auto 16px;display:flex;flex-direction:column;gap:18px}
+.sk-marq{overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.sk-track{display:flex;width:max-content;animation:skRun 48s linear infinite}
+.sk-marq.rev .sk-track{animation-direction:reverse;animation-duration:42s}
+.sk-marq:hover .sk-track,.sk-marq:focus-within .sk-track{animation-play-state:paused}
+.sk-set{display:flex;gap:18px;padding-right:18px}
+@keyframes skRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sk-card{flex:0 0 auto;width:200px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:#fff;border:1px solid rgba(176,132,58,.28);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;position:relative;box-shadow:0 2px 10px rgba(90,30,30,.05);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.sk-card::after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(120deg,transparent 30%,rgba(214,166,78,.18) 50%,transparent 70%);opacity:0;transition:opacity .35s}
+.sk-card:hover{transform:translateY(-5px) scale(1.04);border-color:#c9a14f;box-shadow:0 12px 28px rgba(90,30,30,.14)}
+.sk-card:hover::after{opacity:1}
+.sk-card img{max-width:100%;max-height:66px;width:auto;height:auto;object-fit:contain;filter:saturate(.92);transition:filter .35s}
+.sk-card:hover img{filter:saturate(1.08)}
+.sk-word{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.06em;font-size:1.02rem;color:#1d2a5b;line-height:1.2}
+.sk-word small{display:block;font-size:.6rem;letter-spacing:.22em;font-weight:400;color:#6b5b4b;margin-top:4px}
+.sk-card .n{font-size:.74rem;color:#6b5b4b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .sk-note{font-size:.78rem;color:#7a6a5a;max-width:760px;margin:6px auto 0}
-@media(max-width:760px){.sk-logos{gap:12px}.sk-logos>.sk-logo{flex:0 0 calc(50% - 6px)}.sk-logo{min-height:120px;padding:14px 10px}.sk-logo img{max-height:60px}}
+@media(max-width:760px){.sk-card{width:150px;height:108px;padding:10px}.sk-card img{max-height:50px}.sk-set{gap:12px;padding-right:12px}.sk-logos{gap:12px}}
+@media(prefers-reduced-motion:reduce){.sk-track{animation:none;width:auto}.sk-set{flex-wrap:wrap;justify-content:center}.sk-set[aria-hidden]{display:none}.sk-marq{-webkit-mask-image:none;mask-image:none}}
