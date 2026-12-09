@@ -27,6 +27,10 @@ S = [
     (None, 'sugarease', 'SugarEase', 'शुगरईज़'),
     (None, 'aushadhm', 'Aushadhm', 'औषधम्'),
     (None, 'apc-aushadhm', 'APC Aushadhm Piles Clinic', 'APC औषधम् पाइल्स क्लिनिक'),
+    (None, 'avit-fresh-foods', 'Avit Fresh Foods', 'अविट फ्रेश फूड्स'),
+    (None, 'madhu-amrit', 'Madhu Amrit', 'मधु अमृत'),
+    (None, 'cozycato', 'Cozycato', 'कोज़ीकैटो'),
+    (None, 'vipso', 'VIPSO', 'विप्सो'),
 ]
 
 def card(it, hi, pre, dup):
