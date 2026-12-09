@@ -1374,8 +1374,8 @@ footer.site h4{font-size:18px;letter-spacing:1.6px}
 .sk-sup h2{margin:.2em 0 .4em}
 .sk-logos{max-width:1240px;margin:30px auto 16px;display:flex;flex-direction:column;gap:18px}
 .sk-marq{overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
-.sk-track{display:flex;width:max-content;animation:skRun 48s linear infinite}
-.sk-marq.rev .sk-track{animation-direction:reverse;animation-duration:42s}
+.sk-track{display:flex;width:max-content;animation:skRun 60s linear infinite}
+.sk-marq.rev .sk-track{animation-direction:reverse;animation-duration:54s}
 .sk-marq:hover .sk-track,.sk-marq:focus-within .sk-track{animation-play-state:paused}
 .sk-set{display:flex;gap:18px;padding-right:18px}
 @keyframes skRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
