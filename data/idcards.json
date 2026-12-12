@@ -1,0 +1,22 @@
+{
+ "_note": "Issued identity cards. status: active | revoked. A card past valid_till shows EXPIRED automatically. Do not add mobile, e-mail, Aadhaar or PAN here: this file is public.",
+ "items": [
+  {
+   "name": "Sohan Lal",
+   "name_hi": "सोहन लाल",
+   "role": "Event Organiser — SAKAAR Samman 2027",
+   "role_hi": "कार्यक्रम आयोजक — SAKAAR सम्मान 2027",
+   "org": "Films Arena (Just Sports Arena Federation), Safidon",
+   "org_hi": "फ़िल्म्स एरीना (जस्ट स्पोर्ट्स एरीना फ़ेडरेशन), सफीदों",
+   "scope": "Coordination of SAKAAR Samman 2027, 9 January 2027, Maharaja Janmejay Stadium, Safidon",
+   "scope_hi": "SAKAAR सम्मान 2027 (9 जनवरी 2027, महाराजा जनमेजय स्टेडियम, सफीदों) का समन्वय",
+   "id": "SKR-EVT-27-001",
+   "issued": "2026-12-12",
+   "valid_till": "2027-01-15",
+   "status": "active",
+   "issued_by": "Neeraj Jain, Chairman, SAKAAR",
+   "issued_by_hi": "नीरज जैन, चेयरमैन, SAKAAR",
+   "photo": "data/id-photos/SKR-EVT-27-001.jpg"
+  }
+ ]
+}
