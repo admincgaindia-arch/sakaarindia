@@ -1,7 +1,7 @@
 {
  "items": [
   {
-   "date": "2027-01-09",
+   "date": "2027-01-17",
    "time": "10:00 AM – 9:00 PM (Samman Samaroh & Kala Sandhya 5–9 PM)",
    "type_en": "State-level awards · Day to night · Free entry",
    "type_hi": "राज्य-स्तरीय सम्मान · दिन से रात तक · प्रवेश निःशुल्क",
@@ -12,8 +12,8 @@
    "start": "10:00",
    "register": true,
    "time_hi": "प्रातः 10:00 से रात्रि 9:00 बजे तक (सम्मान समारोह व कला संध्या सायं 5 से 9 बजे)",
-   "poster": "assets/events/2027-01-09-sakaar-awards.jpg?v=3",
-   "poster_hi": "assets/events/2027-01-09-sakaar-awards-hi.jpg?v=3"
+   "poster": "assets/events/2027-01-17-sakaar-awards.jpg?v=3",
+   "poster_hi": "assets/events/2027-01-17-sakaar-awards-hi.jpg?v=3"
   }
  ]
 }

@@ -246,7 +246,7 @@ it.forEach(function(e){
 
 (function(){var f=document.getElementById('jform');
 document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){if(f){var s=f.elements.role;if(s)s.value=a.dataset.pick;}});});
-if(!f)return;try{var qr=new URLSearchParams(location.search).get('role');if(qr&&f.elements.role.querySelector('option[value="'+qr.replace(/[^a-z]/g,'')+'"]')){f.elements.role.value=qr;if(f.elements.msg&&!f.elements.msg.value&&new URLSearchParams(location.search).get('ev'))f.elements.msg.value=(document.documentElement.lang.slice(0,2)==='hi'?'SAKAAR सम्मान 2027 (9 जनवरी) में स्वयंसेवक':'Volunteer for SAKAAR Awards 2027 (9 Jan)');}}catch(_){}
+if(!f)return;try{var qr=new URLSearchParams(location.search).get('role');if(qr&&f.elements.role.querySelector('option[value="'+qr.replace(/[^a-z]/g,'')+'"]')){f.elements.role.value=qr;if(f.elements.msg&&!f.elements.msg.value&&new URLSearchParams(location.search).get('ev'))f.elements.msg.value=(document.documentElement.lang.slice(0,2)==='hi'?'SAKAAR सम्मान 2027 (17 जनवरी) में स्वयंसेवक':'Volunteer for SAKAAR Awards 2027 (17 Jan)');}}catch(_){}
 if(!f)return;var err=f.querySelector('.r6-err'),ok=f.querySelector('.r6-ok');
 f.addEventListener('submit',function(e){e.preventDefault();var v=function(k){var x=f.elements[k];return x?String(x.value||'').trim():'';};
 var ph=v('phone').replace(/[^0-9]/g,'');if(!v('name')||ph.length<10||!v('district')||!f.elements.ok.checked){err.hidden=false;return;}err.hidden=true;
